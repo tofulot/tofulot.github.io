@@ -1,6 +1,6 @@
 ---
 title: Roblox games & assets
-summary: Seven years of building and selling on Roblox, from gameplay code to the 3D models.
+summary: Seven years of building and selling on Roblox, from gameplay code to 3D models.
 kind: games
 when: 2019 – now
 year: 2025
@@ -9,7 +9,7 @@ stack: [Luau, Roblox Studio, Rojo, Blender, MicroProfiler]
 outcome:
   - Games with 3M+ combined visits.
   - Asset sales of $10K to $15K in peak years, used in experiences with 10M+ visits.
-  - Lower mobile memory on a procedural voxel mountain for a 1 to 2 FPS cost.
+  - Cut mobile memory on a procedural voxel mountain, at a cost of 1 to 2 FPS.
 note: where it all started
 featured: true
 order: 2

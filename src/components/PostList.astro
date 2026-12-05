@@ -15,7 +15,7 @@ const { posts } = Astro.props;
             {formatDate(p.data.date)}
           </time>
           <span class="t">{p.data.title}</span>
-          <span class="line muted">{p.data.description}</span>
+          <span class="line">{p.data.description}</span>
           <span class="meta end">{p.data.kind}</span>
         </a>
       </li>
@@ -32,11 +32,11 @@ const { posts } = Astro.props;
     grid-column: 1 / span 2;
   }
   .t {
-    grid-column: 3 / span 5;
+    grid-column: 3 / span 4;
     text-transform: lowercase;
   }
   .line {
-    grid-column: 8 / span 3;
+    grid-column: 7 / span 4;
   }
   .end {
     grid-column: 11 / span 2;

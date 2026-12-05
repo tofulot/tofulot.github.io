@@ -1,18 +1,30 @@
 ---
 import { site } from '../data/site';
 const year = new Date().getFullYear();
+// The big sign-off is full size on the home page and smaller everywhere else.
+const compact = Astro.url.pathname !== '/';
 ---
 
-<footer id="hi" class="foot">
+<footer id="hi" class:list={['foot', { compact }]}>
   <div class="g top">
     <p class="lbl">contact</p>
     <p class="why">
-      Open to internships and interesting projects in software, AI, data and quant. {
-        site.email ? 'Email is fastest.' : 'LinkedIn is the fastest way to reach me.'
+      I'm looking for internships in software, AI, data and quant. {
+        site.email ? 'Email gets the fastest reply.' : 'LinkedIn is the fastest way to reach me.'
       }
     </p>
   </div>
-  <p class="big say" aria-hidden="true">say hi</p>
+  {
+    site.email ? (
+      <a class="big say" href={`mailto:${site.email}`} aria-label={`Email ${site.email}`}>
+        say hi
+      </a>
+    ) : (
+      <p class="big say" aria-hidden="true">
+        say hi
+      </p>
+    )
+  }
   <div class="g bottom">
     {
       site.email ? (
@@ -42,7 +54,7 @@ const year = new Date().getFullYear();
 
 <style>
   .foot {
-    margin-top: clamp(160px, 18vw, 260px);
+    margin-top: var(--section);
     background: var(--night);
     color: var(--paper);
     padding: 28px var(--pad) 24px;
@@ -59,11 +71,22 @@ const year = new Date().getFullYear();
     color: var(--night-pencil);
   }
   .say {
+    display: block;
+    width: fit-content;
     margin-top: clamp(64px, 9vw, 120px);
     font-size: 19vw;
+    padding-bottom: 0.16em;
+    transition: color 0.2s ease;
+  }
+  a.say:hover {
+    color: var(--marker);
+  }
+  .compact .say {
+    margin-top: clamp(48px, 6vw, 80px);
+    font-size: 11vw;
   }
   .bottom {
-    margin-top: 40px;
+    margin-top: 32px;
     align-items: end;
   }
   .primary {

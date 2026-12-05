@@ -3,14 +3,17 @@
   --paper: #f1f0e8;
   --ink: #1b1d1a;
   --pencil: #5e625a;
+  --graphite: #3a3d36;
   --rule: #d6d5cb;
   --moss: #3f5a2a;
   --marker: #dce8a0;
   --night: #141613;
   --night-pencil: #a7ac9f;
-  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --mono: var(--font-mono), ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   --pad: clamp(16px, 2.5vw, 32px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --top: clamp(88px, 9vw, 136px);
+  --section: clamp(120px, 15vw, 220px);
   color-scheme: light;
 }
 
@@ -77,6 +80,17 @@ figure {
   margin: 0;
 }
 
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 ::selection {
   background: var(--marker);
   color: var(--ink);
@@ -106,6 +120,7 @@ figure {
   .g {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 14px;
+    row-gap: 18px;
   }
   .g > * {
     grid-column: 1 / -1 !important;
@@ -169,6 +184,10 @@ figure {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--ink);
 }
+.head > .title {
+  margin-bottom: 0;
+  padding-bottom: 0.08em;
+}
 @media (max-width: 760px) {
   .head {
     row-gap: 4px;
@@ -194,6 +213,23 @@ figure {
 a.row:hover .t {
   color: var(--moss);
   transform: translateX(6px);
+}
+.row .line {
+  color: var(--graphite);
+}
+a.row .end::after {
+  content: ' →';
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  transition: width 0.25s var(--ease), opacity 0.2s ease;
+}
+a.row:hover .end::after {
+  width: 1.4em;
+  opacity: 1;
+  color: var(--moss);
 }
 a.row:hover {
   color: inherit;
@@ -436,5 +472,20 @@ a.row:hover {
     clear: right;
     width: 15rem;
     margin: 0.2em -18rem 1em 0;
+  }
+}
+
+/* Comfortable hit areas on touch screens, without changing the look. */
+@media (pointer: coarse) {
+  nav a,
+  .site-head a:not(.pill),
+  footer .links a,
+  .head a,
+  .crumbs a,
+  .tags a,
+  .tg a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

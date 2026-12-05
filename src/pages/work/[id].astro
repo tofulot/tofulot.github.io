@@ -118,7 +118,7 @@ const related = (await getPosts()).filter((p) => p.data.project === project.id);
 
 <style>
   .top {
-    padding-top: clamp(90px, 10vw, 140px);
+    padding-top: clamp(64px, 8vw, 120px);
   }
   .back {
     grid-column: 1 / span 2;
@@ -127,7 +127,7 @@ const related = (await getPosts()).filter((p) => p.data.project === project.id);
     color: var(--moss);
   }
   .kind {
-    grid-column: 8 / span 4;
+    grid-column: 7 / span 6;
   }
   .t {
     margin-top: clamp(48px, 6vw, 80px);
@@ -140,9 +140,22 @@ const related = (await getPosts()).filter((p) => p.data.project === project.id);
     align-items: start;
   }
   .scribble {
-    grid-column: 2 / span 3;
+    grid-column: 2 / span 4;
     rotate: -3deg;
     font-size: 26px;
+  }
+  @media (max-width: 760px) {
+    .crumbs {
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+    }
+    .crumbs > * {
+      grid-column: auto !important;
+    }
+    .scribble {
+      order: 2;
+      margin-top: 4px;
+    }
   }
   .sum {
     grid-column: 7 / span 5;
@@ -193,7 +206,7 @@ const related = (await getPosts()).filter((p) => p.data.project === project.id);
     border-top: 1px solid var(--ink);
   }
   .text {
-    grid-column: 5 / span 7;
+    grid-column: 4 / span 8;
   }
   .text > :global(:first-child) {
     margin-top: 0;
@@ -205,16 +218,16 @@ const related = (await getPosts()).filter((p) => p.data.project === project.id);
     }
   }
   .rel {
-    margin-top: clamp(120px, 14vw, 180px);
+    margin-top: var(--section);
   }
   .h2 {
     grid-column: 1 / span 6;
   }
   .lbl {
-    grid-column: 8 / span 4;
+    grid-column: 7 / span 4;
   }
   .next {
-    margin-top: clamp(140px, 16vw, 220px);
+    margin-top: var(--section);
     padding-top: 14px;
     border-top: 1px solid var(--ink);
     align-items: baseline;

@@ -7,7 +7,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
   <section class="top">
     <h1 class="big rise t">about</h1>
     <div class="g intro">
-      <p class="meta where">{site.place.toLowerCase()}<br />student, builder</p>
+      <p class="meta where">{site.place.toLowerCase()}<br />student, developer</p>
       <div class="copy">
         <p class="display lede-big">{about.lede}</p>
         {about.body.map((p) => <p class="para">{p}</p>)}
@@ -34,7 +34,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
             resume (pdf)
           </a>
         ) : (
-          <p class="muted end res">tech work only</p>
+          <p class="muted end res">resume on request</p>
         )
       }
     </div>
@@ -105,7 +105,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
 
 <style>
   .top {
-    padding-top: clamp(110px, 14vw, 190px);
+    padding-top: var(--top);
   }
   .t {
     font-size: clamp(96px, 22vw, 320px);
@@ -150,7 +150,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
   }
 
   .sect {
-    margin-top: clamp(140px, 16vw, 220px);
+    margin-top: var(--section);
   }
   .h {
     grid-column: 1 / span 8;
@@ -168,11 +168,12 @@ import { about, experience, education, awards, skills, site } from '../data/site
   }
   .who {
     grid-column: 3 / span 4;
+    padding-right: 12px;
   }
   .t2 {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: clamp(22px, 2.2vw, 30px);
+    font-size: clamp(22px, 2vw, 28px);
     line-height: 1.05;
   }
   .notes {
@@ -198,7 +199,6 @@ import { about, experience, education, awards, skills, site } from '../data/site
   }
   .col-b {
     grid-column: 8 / span 4;
-    margin-top: 96px;
   }
   .small-h {
     font: inherit;

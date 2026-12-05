@@ -23,59 +23,72 @@ const current = (href: string) => path === href.replace(/\/$/, '') || path.start
   </nav>
   <p class="now">
     <span class="pulse" aria-hidden="true"></span>
-    <span><span class="muted">now</span><br />{site.now}</span>
+    <span><span class="muted">now:</span> {site.now}</span>
   </p>
   <a href="#hi" class="pill hi">say hi</a>
 </header>
 
 <style>
   .site-head {
-    padding: 18px var(--pad) 0;
-    align-items: start;
+    padding: 20px var(--pad) 0;
+    align-items: center;
     view-transition-name: site-head;
   }
   .mark {
     grid-column: 1 / span 2;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 1.2;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
   nav {
-    grid-column: 4 / span 2;
+    grid-column: 4 / span 3;
     display: flex;
-    flex-direction: column;
+    gap: 20px;
   }
   nav a {
     color: var(--pencil);
-    width: fit-content;
   }
   nav a[aria-current='page'] {
     color: var(--ink);
-  }
-  nav a[aria-current='page']::before {
-    content: '→ ';
-    color: var(--moss);
+    text-decoration: underline;
+    text-decoration-color: var(--moss);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
   }
   nav a:hover {
     color: var(--moss);
   }
   .now {
-    grid-column: 6 / span 4;
+    grid-column: 8 / span 4;
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 8px;
+    min-width: 0;
+    white-space: nowrap;
   }
-  .now .pulse {
-    transform: translateY(-2px);
+  .now > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .hi {
     grid-column: 12 / span 1;
     justify-self: end;
+    padding: 5px 14px;
+  }
+  @media (max-width: 1100px) {
+    nav {
+      grid-column: 3 / span 4;
+    }
+    .now {
+      grid-column: 7 / span 5;
+    }
   }
   @media (max-width: 760px) {
     .site-head {
       grid-template-columns: 1fr auto;
-      row-gap: 18px;
+      row-gap: 14px;
+      padding-top: 16px;
     }
     .mark {
       grid-column: 1 !important;
@@ -86,8 +99,6 @@ const current = (href: string) => path === href.replace(/\/$/, '') || path.start
     }
     nav {
       grid-column: 1 / -1 !important;
-      flex-direction: row;
-      gap: 18px;
     }
     .now {
       display: none;

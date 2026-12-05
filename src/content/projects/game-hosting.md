@@ -1,6 +1,6 @@
 ---
 title: Game server hosting
-summary: A paid hosting service for Minecraft, Rust and ARK servers that I ran, and later shut down.
+summary: A paid hosting service for Minecraft, Rust and ARK servers. I ran it for six months, then shut it down.
 kind: business
 when: Oct 2022 – Mar 2023
 year: 2022

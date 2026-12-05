@@ -18,8 +18,16 @@ export default defineConfig({
   },
   // Self-hosted from the @fontsource packages at build time (no network needed), Latin subset only. Three families:
   // display (name + section titles), notes (the scribbles), and body.
-  // Labels and dates use the system monospace stack, so no fourth download.
   fonts: [
+    {
+      provider: fontProviders.npm({ remote: false }),
+      name: 'DM Mono',
+      cssVariable: '--font-mono',
+      weights: ['400'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
+    },
     {
       provider: fontProviders.npm({ remote: false }),
       name: 'Shantell Sans',
