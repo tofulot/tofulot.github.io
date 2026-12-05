@@ -29,7 +29,7 @@ const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/
     )
   }
   <div class="g bar">
-    <p class="meta copy">© {year} {site.fullName.toLowerCase()}</p>
+    <p class="meta copy">© {year} {site.fullName.toLowerCase()}<span class="hdl">{site.place.toLowerCase()}</span></p>
     <ul class="links" role="list" aria-label="elsewhere">
       {
         site.links.map((l) => (
@@ -45,9 +45,12 @@ const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/
     </ul>
     {
       site.email && (
-        <a class="mail" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
+        <p class="mail-wrap">
+          <a class="mail" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <span class="meta hdl">fastest reply</span>
+        </p>
       )
     }
     <a class="up" href="#top-of-page">top ↑</a>
@@ -126,9 +129,24 @@ const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/
     color: var(--marker);
     transform: translate(2px, -2px);
   }
-  .mail {
+  /* Every item is a first line plus a small caption, so they share a top line. */
+  .bar {
+    align-items: start;
+  }
+  .copy,
+  .mail-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .copy {
+    line-height: 1.6;
+  }
+  .mail-wrap {
     grid-column: 8 / span 4;
-    justify-self: start;
+  }
+  .mail {
     border-bottom: 1px solid #5e625a;
   }
   .mail:hover {
@@ -147,10 +165,12 @@ const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/
       grid-template-columns: 1fr auto;
       row-gap: 20px;
     }
-    .mail {
+    .mail-wrap {
       grid-column: 1 / -1 !important;
-      font-size: 16px;
       order: -2;
+    }
+    .mail {
+      font-size: 16px;
     }
     .links {
       grid-column: 1 / -1 !important;
