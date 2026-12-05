@@ -13,7 +13,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
 ---
 
 <Base>
-  <section class="hero">
+  <section class="hero" data-page>
     <p class="note hello">hi, it's me</p>
     <h1 class="big rise name">{site.name}</h1>
     <div class="g sub">
@@ -24,8 +24,8 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     </div>
   </section>
 
-  <div class="over" data-next-page>
-  <section class="g quote" aria-labelledby="q">
+  <div class="over">
+  <section class="g quote page" data-page aria-labelledby="q">
     <a href="/work/substrate/" class="q-link">
       <p id="q" class="display q">a coding agent shouldn't be allowed to say it's done until a check&nbsp;passes.</p>
     </a>
@@ -36,7 +36,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     </div>
   </section>
 
-  <section id="work" class="sect" aria-labelledby="work-h">
+  <section id="work" class="sect page" data-page aria-labelledby="work-h">
     <div class="g head">
       <h2 id="work-h" class="title h">work</h2>
       <p class="muted lbl">selected, {first}–{String(new Date().getFullYear()).slice(2)}</p>
@@ -47,7 +47,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
 
   {
     posts.length > 0 && (
-      <section class="sect" aria-labelledby="blog-h">
+      <section class="sect page" data-page aria-labelledby="blog-h">
         <div class="g head">
           <h2 id="blog-h" class="title h">writing</h2>
           <p class="muted lbl">recent thoughts and build notes</p>
@@ -60,7 +60,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     )
   }
 
-  <section class="g about sect" aria-labelledby="about-h">
+  <section class="g about sect page" data-page aria-labelledby="about-h">
     <h2 id="about-h" class="muted lbl-a">about</h2>
     <p class="display bio">{about.lede}</p>
     {
@@ -77,29 +77,43 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
 </Base>
 
 <script>
-  // Title screen to next section: once a scroll that starts on the title
-  // screen settles past 15% of the way down, glide to the next section;
-  // otherwise settle back to the top. Scrolling back up mirrors it. Below
-  // the title screen nothing is touched. Wide, tall windows only.
-  const next = document.querySelector<HTMLElement>('[data-next-page]');
+  // Full-screen page snapping for the home page, on wide and tall windows.
+  // Every [data-page] section (and the footer) is at least one screen tall.
+  // When a scroll settles with two pages both on screen, it glides to the
+  // next one if you moved 15% of the way, otherwise back. A page taller than
+  // the screen (like work) scrolls freely inside until its end, then snaps on.
   const wide = matchMedia('(min-width: 761px) and (min-height: 600px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  if (next) {
+  const pages = [...document.querySelectorAll<HTMLElement>('[data-page], body > footer')];
+  if (pages.length > 1) {
     let last = scrollY;
     let busy = false;
     const settle = () => {
       const y = scrollY;
-      const target = next.getBoundingClientRect().top + y;
       const goingDown = y >= last;
       last = y;
-      if (busy || !wide.matches || y <= 1 || y >= target - 1) {
+      if (busy) {
         busy = false;
         return;
       }
-      const to = goingDown ? (y > target * 0.15 ? target : 0) : y < target * 0.85 ? 0 : target;
-      busy = true;
-      last = to;
-      scrollTo({ top: to, behavior: still.matches ? 'instant' : 'smooth' });
+      if (!wide.matches) return;
+      const vh = innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      const tops = pages.map((el, i) => (i === 0 ? 0 : Math.min(max, Math.round(el.getBoundingClientRect().top + y))));
+      tops.push(max + vh);
+      for (let i = 0; i < tops.length - 1; i++) {
+        const next = Math.min(tops[i + 1], max);
+        if (y < tops[i] - 1 || y > next + 1) continue;
+        // Last position where page i still fills the screen.
+        const zoneStart = Math.max(tops[i], next - vh);
+        if (y <= zoneStart + 1 || y >= next - 1 || next <= zoneStart) return;
+        const p = (y - zoneStart) / (next - zoneStart);
+        const to = goingDown ? (p > 0.15 ? next : zoneStart) : p < 0.85 ? zoneStart : next;
+        busy = true;
+        last = to;
+        scrollTo({ top: to, behavior: still.matches ? 'instant' : 'smooth' });
+        return;
+      }
     };
     if ('onscrollend' in window) {
       addEventListener('scrollend', settle);
@@ -119,14 +133,34 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     padding-top: var(--top);
   }
   /*
-   * The title screen is one full screen. Once you scroll past a small
-   * threshold, the page jumps to the next section (see the script below).
-   * Phones and short screens scroll normally.
+   * Full-screen pages on wide, tall windows (see the script above). Phones
+   * and short windows keep the normal flowing layout.
    */
   @media (min-width: 761px) and (min-height: 600px) {
     .hero {
-      min-height: calc(100svh - 72px);
+      min-height: calc(100svh - 52px);
       box-sizing: border-box;
+    }
+    .page.page {
+      min-height: 100svh;
+      box-sizing: border-box;
+      margin-top: 0;
+      padding-top: clamp(48px, 8vh, 96px);
+      padding-bottom: clamp(48px, 8vh, 96px);
+    }
+    .quote.page {
+      align-content: center;
+    }
+    .about.page {
+      align-content: start;
+    }
+    :global(body > footer) {
+      margin-top: 0;
+      min-height: 100svh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
   }
   .hello {
@@ -177,10 +211,8 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     }
   }
 
-  .over {
-    padding-top: clamp(80px, 10vw, 140px);
-  }
   .quote {
+    margin-top: var(--section);
     align-items: end;
   }
   .q-link {
