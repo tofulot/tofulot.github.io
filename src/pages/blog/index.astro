@@ -36,11 +36,11 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 <style>
   .top {
     position: relative;
-    padding-top: clamp(130px, 15vw, 200px);
+    padding-top: var(--top);
   }
   .n {
     position: absolute;
-    top: clamp(84px, 10vw, 140px);
+    top: calc(var(--top) - 44px);
     left: 46%;
     rotate: -3deg;
   }

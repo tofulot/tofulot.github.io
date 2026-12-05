@@ -15,11 +15,11 @@ import Base from '../layouts/Base.astro';
 <style>
   .top {
     position: relative;
-    padding-top: clamp(130px, 15vw, 200px);
+    padding-top: var(--top);
   }
   .n {
     position: absolute;
-    top: clamp(90px, 11vw, 150px);
+    top: calc(var(--top) - 40px);
     left: 30%;
     font-size: 26px;
     rotate: -4deg;

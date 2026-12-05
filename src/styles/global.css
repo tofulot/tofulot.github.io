@@ -11,6 +11,8 @@
   --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   --pad: clamp(16px, 2.5vw, 32px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --top: clamp(96px, 12vw, 176px);
+  --section: clamp(120px, 15vw, 220px);
   color-scheme: light;
 }
 
@@ -106,6 +108,7 @@ figure {
   .g {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 14px;
+    row-gap: 18px;
   }
   .g > * {
     grid-column: 1 / -1 !important;

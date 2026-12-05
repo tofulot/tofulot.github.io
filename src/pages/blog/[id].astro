@@ -93,7 +93,7 @@ const project = data.project ? (await getProjects()).find((p) => p.id === data.p
 
 <style>
   .top {
-    padding-top: clamp(90px, 10vw, 140px);
+    padding-top: clamp(64px, 8vw, 120px);
   }
   .back {
     grid-column: 1 / span 2;
@@ -102,7 +102,12 @@ const project = data.project ? (await getProjects()).find((p) => p.id === data.p
     color: var(--moss);
   }
   .info {
-    grid-column: 8 / span 5;
+    grid-column: 4 / span 9;
+  }
+  @media (max-width: 760px) {
+    .crumbs {
+      row-gap: 6px;
+    }
   }
   .t {
     margin-top: clamp(48px, 6vw, 80px);
@@ -154,7 +159,7 @@ const project = data.project ? (await getProjects()).find((p) => p.id === data.p
     }
   }
   .pager {
-    margin-top: clamp(120px, 14vw, 180px);
+    margin-top: var(--section);
     padding-top: 14px;
     border-top: 1px solid var(--ink);
     align-items: start;
