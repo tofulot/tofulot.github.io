@@ -9,10 +9,10 @@
   --marker: #dce8a0;
   --night: #141613;
   --night-pencil: #a7ac9f;
-  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --mono: var(--font-mono), ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
   --pad: clamp(16px, 2.5vw, 32px);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --top: clamp(96px, 12vw, 176px);
+  --top: clamp(88px, 9vw, 136px);
   --section: clamp(120px, 15vw, 220px);
   color-scheme: light;
 }
@@ -183,6 +183,10 @@ h3 {
   align-items: end;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--ink);
+}
+.head > .title {
+  margin-bottom: 0;
+  padding-bottom: 0.08em;
 }
 @media (max-width: 760px) {
   .head {
@@ -468,5 +472,20 @@ a.row:hover {
     clear: right;
     width: 15rem;
     margin: 0.2em -18rem 1em 0;
+  }
+}
+
+/* Comfortable hit areas on touch screens, without changing the look. */
+@media (pointer: coarse) {
+  nav a,
+  .site-head a:not(.pill),
+  footer .links a,
+  .head a,
+  .crumbs a,
+  .tags a,
+  .tg a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
