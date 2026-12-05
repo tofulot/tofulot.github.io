@@ -479,7 +479,6 @@ a.row:hover {
 @media (pointer: coarse) {
   nav a,
   .site-head a:not(.pill),
-  footer .links a,
   .head a,
   .crumbs a,
   .tags a,

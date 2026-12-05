@@ -1,0 +1,225 @@
+---
+// Home page work section. On wide screens the project list stays pinned on
+// the left (position: sticky) while each project's panel scrolls past on the
+// right; the list marks whichever panel is in view. On phones and tablets it
+// is a plain stacked list. Scrolling itself is never taken over.
+import { Image } from 'astro:assets';
+import type { Project } from '../lib/content';
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<div class="g sticky-work" data-sticky-work>
+  <ol class="rail" role="list" aria-label="selected projects">
+    {
+      projects.map((p, i) => (
+        <li>
+          <a href={`#p-${p.id}`} data-for={`p-${p.id}`}>
+            <span class="meta">{num(i)}</span>
+            <span class="rt">{p.data.title.toLowerCase()}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="panels">
+    {
+      projects.map((p, i) => (
+        <article class="panel" id={`p-${p.id}`} aria-labelledby={`pt-${p.id}`}>
+          <p class="meta pm">
+            <span class="pn">{num(i)} · </span>
+            {p.data.kind} · {p.data.when.toLowerCase()}
+          </p>
+          <h3 class="pt" id={`pt-${p.id}`}>
+            <a href={`/work/${p.id}/`}>{p.data.title.toLowerCase()}</a>
+          </h3>
+          {p.data.cover && (
+            <Image class="cover" src={p.data.cover} alt={p.data.coverAlt ?? ''} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+          )}
+          <p class="display sum">{p.data.summary}</p>
+          {p.data.note && <p class="note pnote">{p.data.note}</p>}
+          {p.data.outcome.length > 0 && (
+            <ul class="out" role="list">
+              {p.data.outcome.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          )}
+          <p class="foot">
+            <span class="meta">{p.data.stack.slice(0, 4).join(' · ').toLowerCase()}</span>
+            <a class="ul" href={`/work/${p.id}/`}>
+              read more →
+            </a>
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  // Mark the project whose panel is in the middle of the screen.
+  for (const root of document.querySelectorAll<HTMLElement>('[data-sticky-work]')) {
+    const links = new Map(
+      [...root.querySelectorAll<HTMLAnchorElement>('.rail a')].map((a) => [a.dataset.for, a]),
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          links.forEach((a) => a.removeAttribute('aria-current'));
+          links.get(e.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    root.querySelectorAll('.panel').forEach((p) => io.observe(p));
+  }
+</script>
+
+<style>
+  .sticky-work {
+    align-items: start;
+  }
+  .rail {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 0;
+    padding: 28px 0 0;
+    margin: 0;
+    list-style: none;
+  }
+  .rail a {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: baseline;
+    padding: 6px 0;
+    color: var(--pencil);
+    transition: color 0.2s ease;
+  }
+  .rt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.8vw, 40px);
+    line-height: 1.05;
+    transition: transform 0.35s var(--ease);
+  }
+  .rail a:hover,
+  .rail a[aria-current] {
+    color: var(--ink);
+  }
+  .rail a[aria-current] .rt {
+    transform: translateX(10px);
+  }
+  .rail a[aria-current] .meta {
+    color: var(--moss);
+  }
+
+  .panels {
+    grid-column: 7 / span 6;
+  }
+  .panel {
+    min-height: 82svh;
+    padding: 28px 0 72px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-margin-top: 0;
+  }
+  .panel:last-child {
+    border-bottom: 0;
+    min-height: 60svh;
+  }
+  .pn {
+    display: none;
+  }
+  .pt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+  .pt a:hover {
+    color: var(--moss);
+  }
+  /* The pinned list already shows the name big; keep it for screen readers. */
+  @media (min-width: 901px) {
+    .pt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .panel {
+      padding-top: 40px;
+    }
+  }
+  .cover {
+    width: 100%;
+    height: auto;
+  }
+  .sum {
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.25;
+    max-width: 26ch;
+  }
+  .pnote {
+    rotate: -3deg;
+    margin-left: 18%;
+    font-size: 26px;
+  }
+  .out {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 48ch;
+  }
+  .out li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .out li:first-child {
+    border-top: 1px solid var(--ink);
+  }
+  .foot {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+
+  /* Phones and tablets: no pinning, just one project after another. */
+  @media (max-width: 900px) {
+    .rail {
+      display: none;
+    }
+    .panels {
+      grid-column: 1 / -1 !important;
+    }
+    .panel {
+      min-height: 0;
+      padding: 28px 0 40px;
+    }
+    .panel:last-child {
+      border-bottom: 1px solid var(--rule);
+      min-height: 0;
+    }
+    .pn {
+      display: inline;
+    }
+    .pnote {
+      margin-left: 0;
+    }
+  }
+</style>

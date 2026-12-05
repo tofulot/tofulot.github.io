@@ -3,6 +3,9 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 // The big sign-off is full size on the home page and smaller everywhere else.
 const compact = Astro.url.pathname !== '/';
+
+// The bottom bar mirrors the header: same columns, same small type.
+const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/g, '');
 ---
 
 <footer id="hi" class:list={['foot', { compact }]}>
@@ -25,30 +28,32 @@ const compact = Astro.url.pathname !== '/';
       </p>
     )
   }
-  <div class="g bottom">
-    {
-      site.email ? (
-        <a class="primary" href={`mailto:${site.email}`}>{site.email}</a>
-      ) : (
-        <a class="primary" href={site.links.find((l) => l.label === 'linkedin')?.href} rel="me">
-          message me on linkedin ↗
-        </a>
-      )
-    }
-    <ul class="links">
+  <div class="g bar">
+    <p class="meta copy">© {year} {site.fullName.toLowerCase()}<span class="hdl">{site.place.toLowerCase()}</span></p>
+    <ul class="links" role="list" aria-label="elsewhere">
       {
         site.links.map((l) => (
           <li>
-            <a href={l.href} rel="me">
-              {l.label} ↗
+            <a href={l.href} rel="me noopener">
+              {l.label}
+              <span class="arr" aria-hidden="true">↗</span>
             </a>
+            <span class="meta hdl">/{handle(l.href)}</span>
           </li>
         ))
       }
-      <li><a href="/rss.xml">rss</a></li>
-      {site.resume && <li><a href={site.resume}>resume (pdf)</a></li>}
     </ul>
-    <p class="meta c">© {year} {site.fullName.toLowerCase()}<br />{site.place.toLowerCase()}</p>
+    {
+      site.email && (
+        <p class="mail-wrap">
+          <a class="mail" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+          <span class="meta hdl">fastest reply</span>
+        </p>
+      )
+    }
+    <a class="up" href="#top-of-page">top ↑</a>
   </div>
 </footer>
 
@@ -85,37 +90,97 @@ const compact = Astro.url.pathname !== '/';
     margin-top: clamp(48px, 6vw, 80px);
     font-size: 11vw;
   }
-  .bottom {
-    margin-top: 32px;
-    align-items: end;
+  /* Bottom bar: one hairline, one baseline, the header's columns. */
+  .bar {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 14px;
+    border-top: 1px solid #3a3d36;
+    align-items: baseline;
+    row-gap: 16px;
   }
-  .primary {
-    grid-column: 1 / span 5;
-    justify-self: start;
-    font-size: 18px;
-    border-bottom: 1px solid var(--pencil);
-  }
-  .links {
-    grid-column: 8 / span 3;
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-  }
-  .c {
-    grid-column: 11 / span 2;
-    justify-self: end;
-    text-align: right;
+  .copy {
+    grid-column: 1 / span 3;
     color: var(--night-pencil);
   }
+  .links {
+    grid-column: 4 / span 4;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 28px;
+  }
+  .links li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hdl {
+    color: var(--night-pencil);
+    font-size: 11px;
+  }
+  .arr {
+    display: inline-block;
+    margin-left: 3px;
+    color: var(--night-pencil);
+    transition: transform 0.25s var(--ease), color 0.15s ease;
+  }
+  .links a:hover .arr {
+    color: var(--marker);
+    transform: translate(2px, -2px);
+  }
+  /* Every item is a first line plus a small caption, so they share a top line. */
+  .bar {
+    align-items: start;
+  }
+  .copy,
+  .mail-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .copy {
+    line-height: 1.6;
+  }
+  .mail-wrap {
+    grid-column: 8 / span 4;
+  }
+  .mail {
+    border-bottom: 1px solid #5e625a;
+  }
+  .mail:hover {
+    border-color: var(--marker);
+  }
+  .up {
+    grid-column: 12 / span 1;
+    justify-self: end;
+    color: var(--night-pencil);
+  }
+  .copy {
+    white-space: nowrap;
+  }
   @media (max-width: 760px) {
-    .bottom {
-      row-gap: 24px;
+    .bar {
+      grid-template-columns: 1fr auto;
+      row-gap: 20px;
     }
-    .c {
-      justify-self: start;
-      text-align: left;
+    .mail-wrap {
+      grid-column: 1 / -1 !important;
+      order: -2;
+    }
+    .mail {
+      font-size: 16px;
+    }
+    .links {
+      grid-column: 1 / -1 !important;
+      order: -1;
+    }
+    .copy {
+      grid-column: 1 !important;
+    }
+    .up {
+      grid-column: 2 !important;
     }
   }
 </style>

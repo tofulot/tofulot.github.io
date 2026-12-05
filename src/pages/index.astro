@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkList from '../components/WorkList.astro';
+import WorkSticky from '../components/WorkSticky.astro';
 import PostList from '../components/PostList.astro';
 import Arrow from '../components/Arrow.astro';
 import { getPosts, getProjects } from '../lib/content';
@@ -13,7 +13,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
 ---
 
 <Base>
-  <section class="hero">
+  <section class="hero" data-page>
     <p class="note hello">hi, it's me</p>
     <h1 class="big rise name">{site.name}</h1>
     <div class="g sub">
@@ -24,7 +24,8 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     </div>
   </section>
 
-  <section class="g quote" aria-labelledby="q">
+  <div class="over">
+  <section class="g quote page" data-page aria-labelledby="q">
     <a href="/work/substrate/" class="q-link">
       <p id="q" class="display q">a coding agent shouldn't be allowed to say it's done until a check&nbsp;passes.</p>
     </a>
@@ -35,18 +36,18 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     </div>
   </section>
 
-  <section id="work" class="sect" aria-labelledby="work-h">
+  <section id="work" class="sect page" data-page aria-labelledby="work-h">
     <div class="g head">
       <h2 id="work-h" class="title h">work</h2>
       <p class="muted lbl">selected, {first}–{String(new Date().getFullYear()).slice(2)}</p>
       <a class="meta end cnt" href="/work/">all {allProjects.length} projects →</a>
     </div>
-    <WorkList projects={projects} />
+    <WorkSticky projects={projects} />
   </section>
 
   {
     posts.length > 0 && (
-      <section class="sect" aria-labelledby="blog-h">
+      <section class="sect page" data-page aria-labelledby="blog-h">
         <div class="g head">
           <h2 id="blog-h" class="title h">writing</h2>
           <p class="muted lbl">recent thoughts and build notes</p>
@@ -59,7 +60,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     )
   }
 
-  <section class="g about sect" aria-labelledby="about-h">
+  <section class="g about sect page" data-page aria-labelledby="about-h">
     <h2 id="about-h" class="muted lbl-a">about</h2>
     <p class="display bio">{about.lede}</p>
     {
@@ -72,17 +73,94 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     }
     <a class="more ul" href="/about/">experience, education and tools →</a>
   </section>
+  </div>
 </Base>
+
+<script>
+  // Full-screen page snapping for the home page, on wide and tall windows.
+  // Every [data-page] section (and the footer) is at least one screen tall.
+  // When a scroll settles with two pages both on screen, it glides to the
+  // next one if you moved 15% of the way, otherwise back. A page taller than
+  // the screen (like work) scrolls freely inside until its end, then snaps on.
+  const wide = matchMedia('(min-width: 761px) and (min-height: 600px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pages = [...document.querySelectorAll<HTMLElement>('[data-page], body > footer')];
+  if (pages.length > 1) {
+    let last = scrollY;
+    let busy = false;
+    const settle = () => {
+      const y = scrollY;
+      const goingDown = y >= last;
+      last = y;
+      if (busy) {
+        busy = false;
+        return;
+      }
+      if (!wide.matches) return;
+      const vh = innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
+      const tops = pages.map((el, i) => (i === 0 ? 0 : Math.min(max, Math.round(el.getBoundingClientRect().top + y))));
+      tops.push(max + vh);
+      for (let i = 0; i < tops.length - 1; i++) {
+        const next = Math.min(tops[i + 1], max);
+        if (y < tops[i] - 1 || y > next + 1) continue;
+        // Last position where page i still fills the screen.
+        const zoneStart = Math.max(tops[i], next - vh);
+        if (y <= zoneStart + 1 || y >= next - 1 || next <= zoneStart) return;
+        const p = (y - zoneStart) / (next - zoneStart);
+        const to = goingDown ? (p > 0.15 ? next : zoneStart) : p < 0.85 ? zoneStart : next;
+        busy = true;
+        last = to;
+        scrollTo({ top: to, behavior: still.matches ? 'instant' : 'smooth' });
+        return;
+      }
+    };
+    if ('onscrollend' in window) {
+      addEventListener('scrollend', settle);
+    } else {
+      let t: number | undefined;
+      addEventListener('scroll', () => {
+        clearTimeout(t);
+        t = setTimeout(settle, 140);
+      }, { passive: true });
+    }
+  }
+</script>
 
 <style>
   .hero {
     position: relative;
     padding-top: var(--top);
   }
+  /*
+   * Full-screen pages on wide, tall windows (see the script above). Phones
+   * and short windows keep the normal flowing layout.
+   */
   @media (min-width: 761px) and (min-height: 600px) {
-    /* Keep the fold in the empty space under the intro, never through a heading. */
     .hero {
-      min-height: calc(100svh - 70px);
+      min-height: calc(100svh - 52px);
+      box-sizing: border-box;
+    }
+    .page.page {
+      min-height: 100svh;
+      box-sizing: border-box;
+      margin-top: 0;
+      padding-top: clamp(48px, 8vh, 96px);
+      padding-bottom: clamp(48px, 8vh, 96px);
+    }
+    .quote.page {
+      align-content: center;
+    }
+    .about.page {
+      align-content: start;
+    }
+    :global(body > footer) {
+      margin-top: 0;
+      min-height: 100svh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
   }
   .hello {
