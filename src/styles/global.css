@@ -3,6 +3,7 @@
   --paper: #f1f0e8;
   --ink: #1b1d1a;
   --pencil: #5e625a;
+  --graphite: #3a3d36;
   --rule: #d6d5cb;
   --moss: #3f5a2a;
   --marker: #dce8a0;
@@ -77,6 +78,17 @@ ul,
 ol,
 figure {
   margin: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -197,6 +209,23 @@ figure {
 a.row:hover .t {
   color: var(--moss);
   transform: translateX(6px);
+}
+.row .line {
+  color: var(--graphite);
+}
+a.row .end::after {
+  content: ' →';
+  display: inline-block;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  transition: width 0.25s var(--ease), opacity 0.2s ease;
+}
+a.row:hover .end::after {
+  width: 1.4em;
+  opacity: 1;
+  color: var(--moss);
 }
 a.row:hover {
   color: inherit;
