@@ -1,0 +1,235 @@
+---
+import Base from '../layouts/Base.astro';
+import { about, experience, education, awards, skills, site } from '../data/site';
+---
+
+<Base title="About" description="About Tolui Gantumur: experience, education, awards and skills.">
+  <section class="top">
+    <h1 class="big rise t">about</h1>
+    <div class="g intro">
+      <p class="meta where">{site.place.toLowerCase()}<br />student, builder</p>
+      <div class="copy">
+        <p class="display lede-big">{about.lede}</p>
+        {about.body.map((p) => <p class="para">{p}</p>)}
+      </div>
+    </div>
+    <div class="g facts">
+      {
+        about.notes.map(([k, v]) => (
+          <div class="fact">
+            <p class="muted">{k}</p>
+            <p>{v}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="exp">
+    <div class="g head">
+      <h2 id="exp" class="title h">experience</h2>
+      {
+        site.resume ? (
+          <a class="end res ul" href={site.resume}>
+            resume (pdf)
+          </a>
+        ) : (
+          <p class="muted end res">tech work only</p>
+        )
+      }
+    </div>
+    {
+      experience.map((j) => (
+        <div class="row g job reveal">
+          <p class="meta w">{j.when}</p>
+          <div class="who">
+            <h3 class="t2">{j.what.toLowerCase()}</h3>
+            <p class="muted">{j.where}</p>
+          </div>
+          <ul class="notes" role="list">
+            {j.notes.map((n) => (
+              <li>{n}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="sect g two">
+    <div class="col">
+      <h2 class="muted small-h">education</h2>
+      {
+        education.map((e) => (
+          <div class="mini">
+            <p class="meta">{e.when}</p>
+            <p>{e.what}</p>
+            <p class="muted">{e.where}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="col col-b">
+      <h2 class="muted small-h">recognition</h2>
+      {
+        awards.map((e) => (
+          <div class="mini">
+            <p class="meta">{e.when}</p>
+            <p>{e.what}</p>
+            <p class="muted">{e.where}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="sect" aria-labelledby="sk">
+    <div class="g head">
+      <h2 id="sk" class="title h">tools</h2>
+      <div class="end arrow">
+        <p class="note">what I reach for</p>
+      </div>
+    </div>
+    <dl class="sk">
+      {
+        skills.map(([k, v]) => (
+          <div class="row g reveal">
+            <dt class="meta k">{k}</dt>
+            <dd class="v">{v}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .top {
+    padding-top: clamp(110px, 14vw, 190px);
+  }
+  .t {
+    font-size: clamp(96px, 22vw, 320px);
+  }
+  .intro {
+    margin-top: 48px;
+    align-items: start;
+  }
+  .where {
+    grid-column: 1 / span 2;
+  }
+  .copy {
+    grid-column: 5 / span 7;
+  }
+  .lede-big {
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.2;
+  }
+  .para {
+    margin-top: 1em;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+  .para:first-of-type {
+    margin-top: 32px;
+  }
+  .facts {
+    margin-top: 80px;
+    row-gap: 20px;
+  }
+  .fact {
+    grid-column: span 2;
+  }
+  .fact:first-child {
+    grid-column: 5 / span 2;
+  }
+  @media (max-width: 760px) {
+    .fact {
+      grid-column: span 2 !important;
+    }
+  }
+
+  .sect {
+    margin-top: clamp(140px, 16vw, 220px);
+  }
+  .h {
+    grid-column: 1 / span 8;
+  }
+  .res {
+    grid-column: 10 / span 3;
+  }
+  .job {
+    align-items: start;
+    padding: 22px 0 26px;
+  }
+  .w {
+    grid-column: 1 / span 2;
+    padding-top: 6px;
+  }
+  .who {
+    grid-column: 3 / span 4;
+  }
+  .t2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(22px, 2.2vw, 30px);
+    line-height: 1.05;
+  }
+  .notes {
+    grid-column: 7 / span 6;
+    padding: 0;
+    list-style: none;
+  }
+  .notes li + li {
+    margin-top: 0.6em;
+  }
+  @media (max-width: 760px) {
+    .notes {
+      margin-top: 10px;
+    }
+  }
+
+  .two {
+    align-items: start;
+    row-gap: 72px;
+  }
+  .col {
+    grid-column: 3 / span 4;
+  }
+  .col-b {
+    grid-column: 8 / span 4;
+    margin-top: 96px;
+  }
+  .small-h {
+    font: inherit;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .mini {
+    padding: 12px 0 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (max-width: 760px) {
+    .col-b {
+      margin-top: 0;
+    }
+  }
+
+  .arrow {
+    grid-column: 10 / span 3;
+    rotate: -3deg;
+  }
+  .sk {
+    margin: 0;
+  }
+  .k {
+    grid-column: 1 / span 2;
+  }
+  .v {
+    grid-column: 3 / span 8;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.2;
+  }
+</style>

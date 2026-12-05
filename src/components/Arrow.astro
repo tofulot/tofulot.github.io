@@ -1,0 +1,17 @@
+---
+// A hand-drawn arrow that draws in once. `dir` picks which way it points.
+interface Props {
+  dir?: 'down-left' | 'down-right';
+  class?: string;
+}
+const { dir = 'down-left', class: cls } = Astro.props;
+const d =
+  dir === 'down-left'
+    ? 'M116 8 C 80 4, 30 10, 6 36 M6 36 L20 32 M6 36 L10 22'
+    : 'M6 10 C 50 2, 110 14, 130 48 M130 48 L116 42 M130 48 L132 32';
+const vb = dir === 'down-left' ? '0 0 120 44' : '0 0 140 56';
+---
+
+<svg class={cls} aria-hidden="true" width={dir === 'down-left' ? 120 : 140} height={dir === 'down-left' ? 44 : 56} viewBox={vb}>
+  <path class="draw" d={d} fill="none" stroke="var(--moss)" stroke-width="2" stroke-linecap="round"></path>
+</svg>

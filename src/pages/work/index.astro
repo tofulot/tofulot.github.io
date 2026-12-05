@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkList from '../../components/WorkList.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="Work" description="Projects by Tolui Gantumur: AI developer tools, Roblox games, hackathon builds and a hosting business.">
+  <section class="top">
+    <div class="g head">
+      <h1 class="title h rise">work</h1>
+      <p class="muted lbl">everything I'd still put my name on, newest thinking first</p>
+      <p class="meta end">({projects.length})</p>
+    </div>
+    <WorkList projects={projects} />
+    <div class="g after">
+      <p class="note n">older experiments live on github</p>
+      <a class="ul gh" href="https://github.com/tofulot">github.com/tofulot ↗</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .top {
+    padding-top: clamp(110px, 14vw, 190px);
+  }
+  .h {
+    grid-column: 1 / span 6;
+  }
+  .lbl {
+    grid-column: 8 / span 3;
+  }
+  .end {
+    grid-column: 12 / span 1;
+  }
+  .after {
+    margin-top: 56px;
+    align-items: baseline;
+  }
+  .n {
+    grid-column: 8 / span 3;
+    rotate: -2deg;
+  }
+  .gh {
+    grid-column: 11 / span 2;
+    justify-self: end;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import type { Project } from '../lib/content';
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<ol class="list" role="list">
+  {
+    projects.map((p, i) => (
+      <li>
+        <a class="row g reveal" href={`/work/${p.id}/`}>
+          <span class="meta n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="t">{p.data.title.toLowerCase()}</span>
+          <span class="line">{p.data.summary}</span>
+          <span class="meta end">
+            {p.data.kind} · {p.data.year}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .list {
+    list-style: none;
+    padding: 0;
+  }
+  .n {
+    grid-column: 1 / span 1;
+  }
+  .t {
+    grid-column: 2 / span 5;
+  }
+  .line {
+    grid-column: 8 / span 3;
+  }
+  .end {
+    grid-column: 11 / span 2;
+  }
+  @media (max-width: 760px) {
+    .n {
+      display: none;
+    }
+  }
+</style>

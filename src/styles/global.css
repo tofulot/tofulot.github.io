@@ -1,0 +1,440 @@
+/* margin notes: paper, ink, one moss accent, a marker for a few words. */
+:root {
+  --paper: #f1f0e8;
+  --ink: #1b1d1a;
+  --pencil: #5e625a;
+  --rule: #d6d5cb;
+  --moss: #3f5a2a;
+  --marker: #dce8a0;
+  --night: #141613;
+  --night-pencil: #a7ac9f;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --pad: clamp(16px, 2.5vw, 32px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+  padding: 0 var(--pad);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--moss);
+}
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+p,
+h1,
+h2,
+h3,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -40px;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 10;
+}
+.skip:focus {
+  top: 8px;
+  color: var(--paper);
+}
+
+/* --- the grid ---------------------------------------------------------- */
+.g {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 20px;
+}
+@media (max-width: 760px) {
+  .g {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 14px;
+  }
+  .g > * {
+    grid-column: 1 / -1 !important;
+  }
+  .g > .keep-m {
+    grid-column: auto !important;
+  }
+}
+
+/* --- type roles -------------------------------------------------------- */
+.big {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  text-transform: lowercase;
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(56px, 8vw, 104px);
+  line-height: 0.85;
+  letter-spacing: -0.025em;
+  text-transform: lowercase;
+}
+.display {
+  font-family: var(--font-display);
+}
+.note {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.05;
+  color: var(--moss);
+}
+.meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--pencil);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--pencil);
+}
+.lede {
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.4;
+}
+.hl {
+  background: linear-gradient(transparent 58%, var(--marker) 58%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.ul {
+  border-bottom: 1px solid currentColor;
+}
+
+/* --- section head: huge word, hairline under ---------------------------- */
+.head {
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+@media (max-width: 760px) {
+  .head {
+    row-gap: 4px;
+  }
+  .head > :first-child {
+    padding-bottom: 0.12em;
+  }
+}
+
+/* --- hairline rows (work, posts, experience) ---------------------------- */
+.row {
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+.row .t {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1;
+  transition: color 0.15s ease, transform 0.3s var(--ease);
+}
+a.row:hover .t {
+  color: var(--moss);
+  transform: translateX(6px);
+}
+a.row:hover {
+  color: inherit;
+}
+.end {
+  justify-self: end;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .row {
+    row-gap: 6px;
+  }
+  .end {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+/* --- the one pill ------------------------------------------------------ */
+.pill {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  white-space: nowrap;
+}
+.pill:hover {
+  background: var(--moss);
+  color: var(--paper);
+}
+
+/* --- motion ------------------------------------------------------------ */
+@keyframes rise {
+  from {
+    transform: translateY(0.14em);
+    filter: blur(10px);
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 300;
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes ink-in {
+  from {
+    background-size: 0 100%;
+  }
+}
+.rise {
+  animation: rise 0.9s var(--ease) both;
+}
+.rise-2 {
+  animation: rise 0.9s 0.15s var(--ease) both;
+}
+.pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss);
+  animation: pulse 2.4s ease-in-out infinite;
+  flex: none;
+}
+.draw {
+  stroke-dasharray: 300;
+  animation: draw 1.4s 0.8s ease-out both;
+}
+.hl.ink {
+  background: linear-gradient(var(--marker), var(--marker)) 0 88% / 100% 42% no-repeat;
+  animation: ink-in 0.9s 0.9s var(--ease) both;
+}
+
+/* Rows and figures drift up as they scroll in, where the browser can. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* --- images & placeholders -------------------------------------------- */
+.ph {
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  background: #c9ccbf;
+  color: #3a3d36;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* --- prose (posts and case studies) ----------------------------------- */
+.prose {
+  font-size: 17px;
+  line-height: 1.6;
+  max-width: 64ch;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2,
+.prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-top: 2.2em;
+}
+.prose h2 {
+  font-size: 30px;
+}
+.prose h3 {
+  font-size: 22px;
+}
+.prose a {
+  color: var(--moss);
+  border-bottom: 1px solid currentColor;
+}
+.prose a:hover {
+  color: var(--ink);
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose mark {
+  background: linear-gradient(transparent 58%, var(--marker) 58%);
+  color: inherit;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--pencil);
+}
+.prose blockquote {
+  margin-left: 0;
+  padding-left: 18px;
+  border-left: 1px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.35;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2.4em 0;
+}
+.prose img {
+  margin: 2em 0;
+  width: 100%;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: #e6e5dc;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.prose pre {
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: #e9e8df !important;
+  border-top: 1px solid var(--ink);
+}
+.prose pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: 14px;
+  width: 100%;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.prose th {
+  font-weight: 500;
+  border-bottom-color: var(--ink);
+}
+/* Obsidian callouts become scribbles in the margin. */
+.prose .callout {
+  font-family: var(--font-note);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--moss);
+  rotate: -1.5deg;
+  max-width: 34ch;
+}
+.prose .callout > * + * {
+  margin-top: 0.3em;
+}
+.prose .callout .callout-title {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--pencil);
+  rotate: 1.5deg;
+}
+@media (min-width: 1180px) {
+  .prose .callout {
+    float: right;
+    clear: right;
+    width: 15rem;
+    margin: 0.2em -18rem 1em 0;
+  }
+}

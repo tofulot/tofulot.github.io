@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts();
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<Base title="Writing" description="Recent thoughts and build notes from Tolui Gantumur.">
+  <section class="top">
+    <p class="note n">thinking out loud, mostly</p>
+    <div class="g head">
+      <h1 class="title h rise">writing</h1>
+      <p class="muted lbl">recent thoughts, build notes and things I got wrong</p>
+      <a class="meta end" href="/rss.xml">rss</a>
+    </div>
+    {posts.length ? <PostList posts={posts} /> : <p class="empty muted">nothing here yet. soon.</p>}
+    {
+      tags.length > 0 && (
+        <nav class="g tags" aria-label="tags">
+          <p class="muted tl">by topic</p>
+          <ul class="tg" role="list">
+            {tags.map((t) => (
+              <li>
+                <a href={`/blog/tags/${t}/`}>#{t}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .top {
+    position: relative;
+    padding-top: clamp(130px, 15vw, 200px);
+  }
+  .n {
+    position: absolute;
+    top: clamp(84px, 10vw, 140px);
+    left: 46%;
+    rotate: -3deg;
+  }
+  .h {
+    grid-column: 1 / span 6;
+  }
+  .lbl {
+    grid-column: 8 / span 3;
+  }
+  .end {
+    grid-column: 12 / span 1;
+  }
+  .end:hover {
+    color: var(--moss);
+  }
+  .empty {
+    padding: 24px 0;
+  }
+  .tags {
+    margin-top: 72px;
+    align-items: baseline;
+  }
+  .tl {
+    grid-column: 1 / span 2;
+  }
+  .tg {
+    grid-column: 3 / span 8;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  @media (max-width: 760px) {
+    .n {
+      left: auto;
+      right: 0;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+import { formatDate, type Post } from '../lib/content';
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+---
+
+<ol class="list" role="list">
+  {
+    posts.map((p) => (
+      <li>
+        <a class="row g reveal" href={`/blog/${p.id}/`}>
+          <time class="meta d" datetime={p.data.date.toISOString()}>
+            {formatDate(p.data.date)}
+          </time>
+          <span class="t">{p.data.title}</span>
+          <span class="line muted">{p.data.description}</span>
+          <span class="meta end">{p.data.kind}</span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .list {
+    list-style: none;
+    padding: 0;
+  }
+  .d {
+    grid-column: 1 / span 2;
+  }
+  .t {
+    grid-column: 3 / span 5;
+    text-transform: lowercase;
+  }
+  .line {
+    grid-column: 8 / span 3;
+  }
+  .end {
+    grid-column: 11 / span 2;
+  }
+</style>
