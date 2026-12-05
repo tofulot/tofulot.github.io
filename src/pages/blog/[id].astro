@@ -1,0 +1,188 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, getProjects, formatDate, readingTime, type Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p, i) => ({
+    params: { id: p.id },
+    props: { post: p, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const project = data.project ? (await getProjects()).find((p) => p.id === data.project) : undefined;
+---
+
+<Base title={data.title} description={data.description} type="article" date={data.date}>
+  <article class="top">
+    <div class="g crumbs">
+      <a class="meta back" href="/blog/">← writing</a>
+      <p class="meta info">
+        <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time> · {readingTime(post.body)} read
+        {data.draft && <span class="hl"> · draft</span>}
+      </p>
+    </div>
+
+    <h1 class="display rise t">{data.title}</h1>
+
+    <div class="g main">
+      <aside class="side">
+        <p class="meta">{data.kind}</p>
+        {
+          project && (
+            <p class="proj">
+              <span class="muted">about </span>
+              <a class="ul" href={`/work/${project.id}/`}>
+                {project.data.title.toLowerCase()}
+              </a>
+            </p>
+          )
+        }
+        {
+          data.tags.length > 0 && (
+            <ul class="tags" role="list">
+              {data.tags.map((t) => (
+                <li>
+                  <a href={`/blog/tags/${t}/`}>#{t}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          data.updated && (
+            <p class="meta">updated {formatDate(data.updated)}</p>
+          )
+        }
+      </aside>
+      <div class="prose text">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="g pager" aria-label="more posts">
+      {
+        older ? (
+          <a class="older" href={`/blog/${older.id}/`}>
+            <span class="muted">← older</span>
+            <span class="pt">{older.data.title}</span>
+          </a>
+        ) : <span class="older" />
+      }
+      {
+        newer && (
+          <a class="newer" href={`/blog/${newer.id}/`}>
+            <span class="muted">newer →</span>
+            <span class="pt">{newer.data.title}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .top {
+    padding-top: clamp(90px, 10vw, 140px);
+  }
+  .back {
+    grid-column: 1 / span 2;
+  }
+  .back:hover {
+    color: var(--moss);
+  }
+  .info {
+    grid-column: 8 / span 5;
+  }
+  .t {
+    margin-top: clamp(48px, 6vw, 80px);
+    max-width: 16ch;
+    font-weight: 800;
+    font-size: clamp(44px, 7vw, 104px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .main {
+    margin-top: clamp(64px, 8vw, 110px);
+    align-items: start;
+  }
+  .side {
+    grid-column: 1 / span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: sticky;
+    top: 24px;
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+  }
+  .tags a {
+    color: var(--pencil);
+  }
+  .tags a:hover {
+    color: var(--moss);
+  }
+  .text {
+    grid-column: 4 / span 6;
+  }
+  .text > :global(:first-child) {
+    margin-top: 0;
+  }
+  @media (max-width: 760px) {
+    .side {
+      position: static;
+      flex-direction: row;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .tags {
+      display: flex;
+      gap: 12px;
+    }
+  }
+  .pager {
+    margin-top: clamp(120px, 14vw, 180px);
+    padding-top: 14px;
+    border-top: 1px solid var(--ink);
+    align-items: start;
+    row-gap: 28px;
+  }
+  .pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .older {
+    grid-column: 1 / span 5;
+  }
+  .newer {
+    grid-column: 8 / span 5;
+    text-align: right;
+    align-items: flex-end;
+  }
+  .pt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(20px, 2.2vw, 28px);
+    line-height: 1.05;
+  }
+  @media (max-width: 760px) {
+    .newer {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+</style>

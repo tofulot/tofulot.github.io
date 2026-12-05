@@ -1,0 +1,96 @@
+---
+import { site } from '../data/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/work/', label: 'work' },
+  { href: '/blog/', label: 'writing' },
+  { href: '/about/', label: 'about' },
+];
+const current = (href: string) => path === href.replace(/\/$/, '') || path.startsWith(href);
+---
+
+<header class="g site-head">
+  <a href="/" class="mark display">{site.name}</a>
+  <nav aria-label="main">
+    {
+      nav.map((n) => (
+        <a href={n.href} aria-current={current(n.href) ? 'page' : undefined}>
+          {n.label}
+        </a>
+      ))
+    }
+  </nav>
+  <p class="now">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><span class="muted">now</span><br />{site.now}</span>
+  </p>
+  <a href="#hi" class="pill hi">say hi</a>
+</header>
+
+<style>
+  .site-head {
+    padding: 18px var(--pad) 0;
+    align-items: start;
+    view-transition-name: site-head;
+  }
+  .mark {
+    grid-column: 1 / span 2;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  nav {
+    grid-column: 4 / span 2;
+    display: flex;
+    flex-direction: column;
+  }
+  nav a {
+    color: var(--pencil);
+    width: fit-content;
+  }
+  nav a[aria-current='page'] {
+    color: var(--ink);
+  }
+  nav a[aria-current='page']::before {
+    content: '→ ';
+    color: var(--moss);
+  }
+  nav a:hover {
+    color: var(--moss);
+  }
+  .now {
+    grid-column: 6 / span 4;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .now .pulse {
+    transform: translateY(-2px);
+  }
+  .hi {
+    grid-column: 12 / span 1;
+    justify-self: end;
+  }
+  @media (max-width: 760px) {
+    .site-head {
+      grid-template-columns: 1fr auto;
+      row-gap: 18px;
+    }
+    .mark {
+      grid-column: 1 !important;
+    }
+    .hi {
+      grid-column: 2 !important;
+      grid-row: 1;
+    }
+    nav {
+      grid-column: 1 / -1 !important;
+      flex-direction: row;
+      gap: 18px;
+    }
+    .now {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getPosts, type Post } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag },
+    props: { posts: posts.filter((p) => p.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props {
+  posts: Post[];
+}
+const { tag } = Astro.params;
+const { posts } = Astro.props;
+---
+
+<Base title={`#${tag}`} description={`Posts tagged ${tag}.`}>
+  <section class="top">
+    <div class="g head">
+      <h1 class="title h">#{tag}</h1>
+      <a class="meta end" href="/blog/">← all writing</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+</Base>
+
+<style>
+  .top {
+    padding-top: clamp(110px, 14vw, 190px);
+  }
+  .h {
+    grid-column: 1 / span 8;
+    overflow-wrap: anywhere;
+  }
+  .end {
+    grid-column: 10 / span 3;
+  }
+</style>

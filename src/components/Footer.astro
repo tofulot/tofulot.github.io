@@ -1,0 +1,98 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer id="hi" class="foot">
+  <div class="g top">
+    <p class="lbl">contact</p>
+    <p class="why">
+      Open to internships and interesting projects in software, AI, data and quant. {
+        site.email ? 'Email is fastest.' : 'LinkedIn is the fastest way to reach me.'
+      }
+    </p>
+  </div>
+  <p class="big say" aria-hidden="true">say hi</p>
+  <div class="g bottom">
+    {
+      site.email ? (
+        <a class="primary" href={`mailto:${site.email}`}>{site.email}</a>
+      ) : (
+        <a class="primary" href={site.links.find((l) => l.label === 'linkedin')?.href} rel="me">
+          message me on linkedin ↗
+        </a>
+      )
+    }
+    <ul class="links">
+      {
+        site.links.map((l) => (
+          <li>
+            <a href={l.href} rel="me">
+              {l.label} ↗
+            </a>
+          </li>
+        ))
+      }
+      <li><a href="/rss.xml">rss</a></li>
+      {site.resume && <li><a href={site.resume}>resume (pdf)</a></li>}
+    </ul>
+    <p class="meta c">© {year} {site.fullName.toLowerCase()}<br />{site.place.toLowerCase()}</p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    margin-top: clamp(160px, 18vw, 260px);
+    background: var(--night);
+    color: var(--paper);
+    padding: 28px var(--pad) 24px;
+  }
+  .foot a:hover {
+    color: var(--marker);
+  }
+  .lbl {
+    grid-column: 1 / span 2;
+    color: var(--night-pencil);
+  }
+  .why {
+    grid-column: 8 / span 4;
+    color: var(--night-pencil);
+  }
+  .say {
+    margin-top: clamp(64px, 9vw, 120px);
+    font-size: 19vw;
+  }
+  .bottom {
+    margin-top: 40px;
+    align-items: end;
+  }
+  .primary {
+    grid-column: 1 / span 5;
+    justify-self: start;
+    font-size: 18px;
+    border-bottom: 1px solid var(--pencil);
+  }
+  .links {
+    grid-column: 8 / span 3;
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+  }
+  .c {
+    grid-column: 11 / span 2;
+    justify-self: end;
+    text-align: right;
+    color: var(--night-pencil);
+  }
+  @media (max-width: 760px) {
+    .bottom {
+      row-gap: 24px;
+    }
+    .c {
+      justify-self: start;
+      text-align: left;
+    }
+  }
+</style>

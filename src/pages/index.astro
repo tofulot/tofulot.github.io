@@ -1,0 +1,198 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import PostList from '../components/PostList.astro';
+import Arrow from '../components/Arrow.astro';
+import { getPosts, getProjects } from '../lib/content';
+import { site, about } from '../data/site';
+
+const projects = (await getProjects()).filter((p) => p.data.featured);
+const allProjects = await getProjects();
+const posts = (await getPosts()).slice(0, 3);
+const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}/)?.[0] ?? p.data.year)));
+---
+
+<Base>
+  <section class="hero">
+    <p class="note hello">hi, it's me</p>
+    <h1 class="big rise name">{site.name}</h1>
+    <div class="g sub">
+      <p class="meta where">{site.place.toLowerCase()}<br />portfolio, {new Date().getFullYear()}</p>
+      <p class="lede intro">
+        I build software end to end: <span class="hl ink">AI developer tools, games, and once a small business</span>.
+        Studying computer science through Running Start at Bellevue College.
+      </p>
+    </div>
+  </section>
+
+  <section class="g quote" aria-labelledby="q">
+    <a href="/work/substrate/" class="q-link">
+      <p id="q" class="display q">a coding agent shouldn't be allowed to say it's done until a check&nbsp;passes.</p>
+    </a>
+    <div class="aside">
+      <Arrow />
+      <p class="note">the rule my current project is built around</p>
+      <a href="/work/substrate/" class="meta">substrate · rust, electron · 2026 →</a>
+    </div>
+  </section>
+
+  <section id="work" class="sect" aria-labelledby="work-h">
+    <div class="g head">
+      <h2 id="work-h" class="title h">work</h2>
+      <p class="muted lbl">selected, {first}–{String(new Date().getFullYear()).slice(2)}</p>
+      <a class="meta end cnt" href="/work/">all {allProjects.length} →</a>
+    </div>
+    <WorkList projects={projects} />
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section class="sect" aria-labelledby="blog-h">
+        <div class="g head">
+          <h2 id="blog-h" class="title h">writing</h2>
+          <p class="muted lbl">recent thoughts and build notes</p>
+          <a class="meta end cnt" href="/blog/">
+            all posts →
+          </a>
+        </div>
+        <PostList posts={posts} />
+      </section>
+    )
+  }
+
+  <section class="g about sect" aria-labelledby="about-h">
+    <h2 id="about-h" class="muted lbl-a">about</h2>
+    <p class="display bio">{about.lede}</p>
+    {
+      about.notes.slice(0, 3).map(([k, v], i) => (
+        <div class={`fact f${i}`}>
+          <p class="muted">{k}</p>
+          <p>{v}</p>
+        </div>
+      ))
+    }
+    <a class="more ul" href="/about/">more about me, experience and skills</a>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: clamp(120px, 15vw, 200px);
+  }
+  .hello {
+    position: absolute;
+    top: clamp(86px, 12.2vw, 166px);
+    left: 4%;
+    font-size: 24px;
+    rotate: -4deg;
+  }
+  .name {
+    font-size: 27vw;
+    line-height: 0.78;
+    margin-left: -0.04em;
+  }
+  .sub {
+    margin-top: 36px;
+  }
+  .where {
+    grid-column: 1 / span 2;
+  }
+  .intro {
+    grid-column: 8 / span 4;
+  }
+  @media (max-width: 760px) {
+    .sub {
+      row-gap: 28px;
+    }
+    .where {
+      order: 2;
+    }
+  }
+
+  .quote {
+    margin-top: clamp(110px, 12vw, 160px);
+    align-items: end;
+  }
+  .q-link {
+    grid-column: 1 / span 7;
+  }
+  .q {
+    font-size: clamp(34px, 4.4vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+  .q-link:hover .q {
+    color: var(--moss);
+  }
+  .aside {
+    grid-column: 9 / span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .aside .note {
+    max-width: 16ch;
+  }
+  @media (max-width: 760px) {
+    .aside {
+      margin-top: 24px;
+    }
+  }
+
+  .sect {
+    margin-top: clamp(140px, 16vw, 220px);
+  }
+  .h {
+    grid-column: 1 / span 6;
+  }
+  .lbl {
+    grid-column: 8 / span 3;
+  }
+  .cnt {
+    grid-column: 11 / span 2;
+  }
+  .cnt:hover {
+    color: var(--moss);
+  }
+
+  .about {
+    align-items: start;
+  }
+  .lbl-a {
+    grid-column: 1 / span 2;
+    font: inherit;
+  }
+  .bio {
+    grid-column: 3 / span 8;
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.2;
+  }
+  .fact {
+    margin-top: 56px;
+  }
+  .f0 {
+    grid-column: 3 / span 2;
+  }
+  .f1 {
+    grid-column: 5 / span 2;
+  }
+  .f2 {
+    grid-column: 7 / span 2;
+  }
+  .more {
+    grid-column: 10 / span 3;
+    margin-top: 56px;
+    justify-self: start;
+    align-self: end;
+  }
+  @media (max-width: 760px) {
+    .fact {
+      margin-top: 20px;
+    }
+    .bio {
+      margin-top: 12px;
+    }
+  }
+</style>
