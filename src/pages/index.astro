@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkList from '../components/WorkList.astro';
+import WorkSticky from '../components/WorkSticky.astro';
 import PostList from '../components/PostList.astro';
 import Arrow from '../components/Arrow.astro';
 import { getPosts, getProjects } from '../lib/content';
@@ -41,7 +41,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
       <p class="muted lbl">selected, {first}–{String(new Date().getFullYear()).slice(2)}</p>
       <a class="meta end cnt" href="/work/">all {allProjects.length} projects →</a>
     </div>
-    <WorkList projects={projects} />
+    <WorkSticky projects={projects} />
   </section>
 
   {
