@@ -24,6 +24,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     </div>
   </section>
 
+  <div class="over">
   <section class="g quote" aria-labelledby="q">
     <a href="/work/substrate/" class="q-link">
       <p id="q" class="display q">a coding agent shouldn't be allowed to say it's done until a check&nbsp;passes.</p>
@@ -72,6 +73,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     }
     <a class="more ul" href="/about/">experience, education and tools →</a>
   </section>
+  </div>
 </Base>
 
 <style>
@@ -79,11 +81,45 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     position: relative;
     padding-top: var(--top);
   }
+  /*
+   * The title screen pins in place for a short pause, then the rest of the
+   * page slides up over it like the next sheet of paper. Plain CSS sticky:
+   * scrolling is never taken over. Phones and short screens scroll normally,
+   * since the hero there is shorter than the screen and a pause would just
+   * look like empty space.
+   */
   @media (min-width: 761px) and (min-height: 600px) {
-    /* Keep the fold in the empty space under the intro, never through a heading. */
     .hero {
-      min-height: calc(100svh - 70px);
+      position: sticky;
+      top: 0;
+      z-index: 0;
+      min-height: 100svh;
+      box-sizing: border-box;
     }
+    .over {
+      margin-top: 30svh;
+      box-shadow: 0 -1px 0 var(--ink);
+    }
+    @supports (animation-timeline: scroll()) {
+      .hero {
+        animation: sink linear both;
+        animation-timeline: scroll(root);
+        animation-range: 30svh 130svh;
+      }
+    }
+  }
+  @keyframes sink {
+    to {
+      opacity: 0.35;
+      scale: 0.97;
+    }
+  }
+  .over {
+    position: relative;
+    z-index: 1;
+    background: var(--paper);
+    margin-inline: calc(-1 * var(--pad));
+    padding: 1px var(--pad) 0;
   }
   .hello {
     position: absolute;
@@ -134,7 +170,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
   }
 
   .quote {
-    margin-top: var(--section);
+    margin-top: clamp(80px, 10vw, 140px);
     align-items: end;
   }
   .q-link {
