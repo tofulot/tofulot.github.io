@@ -3,6 +3,14 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 // The big sign-off is full size on the home page and smaller everywhere else.
 const compact = Astro.url.pathname !== '/';
+
+// The sign-off list: a name on the left, where it goes on the right.
+const handle = (href: string) => new URL(href).pathname.replace(/^\/(in\/)?|\/$/g, '');
+const rows = [
+  ...(site.email ? [{ label: 'email', detail: site.email, href: `mailto:${site.email}`, ext: false }] : []),
+  ...site.links.map((l) => ({ label: l.label, detail: `/${handle(l.href)}`, href: l.href, ext: true })),
+  ...(site.resume ? [{ label: 'resume', detail: 'pdf, one page', href: site.resume, ext: false }] : []),
+];
 ---
 
 <footer id="hi" class:list={['foot', { compact }]}>
@@ -26,29 +34,23 @@ const compact = Astro.url.pathname !== '/';
     )
   }
   <div class="g bottom">
-    {
-      site.email ? (
-        <a class="primary" href={`mailto:${site.email}`}>{site.email}</a>
-      ) : (
-        <a class="primary" href={site.links.find((l) => l.label === 'linkedin')?.href} rel="me">
-          message me on linkedin ↗
-        </a>
-      )
-    }
-    <ul class="links">
+    <p class="meta c">© {year} {site.fullName.toLowerCase()}<br />{site.place.toLowerCase()}</p>
+    <p class="note find">or find me here</p>
+    <ul class="links" role="list">
       {
-        site.links.map((l) => (
+        rows.map((r) => (
           <li>
-            <a href={l.href} rel="me">
-              {l.label} ↗
+            <a href={r.href} rel={r.ext ? 'me noopener' : undefined}>
+              <span class="ln">{r.label}</span>
+              <span class="ld">{r.detail}</span>
+              <span class="la" aria-hidden="true">
+                {r.ext ? '↗' : '→'}
+              </span>
             </a>
           </li>
         ))
       }
-      <li><a href="/rss.xml">rss</a></li>
-      {site.resume && <li><a href={site.resume}>resume (pdf)</a></li>}
     </ul>
-    <p class="meta c">© {year} {site.fullName.toLowerCase()}<br />{site.place.toLowerCase()}</p>
   </div>
 </footer>
 
@@ -89,33 +91,78 @@ const compact = Astro.url.pathname !== '/';
     margin-top: 32px;
     align-items: end;
   }
-  .primary {
-    grid-column: 1 / span 5;
-    justify-self: start;
-    font-size: 18px;
-    border-bottom: 1px solid var(--pencil);
+  .c {
+    grid-column: 1 / span 3;
+    color: var(--night-pencil);
+  }
+  .find {
+    grid-column: 5 / span 2;
+    justify-self: end;
+    align-self: start;
+    margin-top: 6px;
+    color: var(--marker);
+    rotate: -4deg;
   }
   .links {
-    grid-column: 8 / span 3;
+    grid-column: 7 / span 6;
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
+    margin: 0;
+    border-top: 1px solid var(--paper);
   }
-  .c {
-    grid-column: 11 / span 2;
-    justify-self: end;
+  .links a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 1.5em;
+    gap: 16px;
+    align-items: baseline;
+    padding: 12px 0 13px;
+    border-bottom: 1px solid #34372f;
+  }
+  .ln {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+  .ld {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--night-pencil);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .la {
     text-align: right;
     color: var(--night-pencil);
+    transition: transform 0.3s var(--ease), color 0.15s ease;
+  }
+  .links a:hover {
+    color: var(--marker);
+  }
+  .links a:hover .ln {
+    transform: translateX(6px);
+  }
+  .links a:hover .la {
+    color: var(--marker);
+    transform: translate(2px, -2px);
   }
   @media (max-width: 760px) {
     .bottom {
-      row-gap: 24px;
+      row-gap: 28px;
     }
     .c {
+      order: 3;
+    }
+    .find {
       justify-self: start;
-      text-align: left;
+    }
+    .ld {
+      display: none;
+    }
+    .links a {
+      grid-template-columns: 1fr 1.5em;
+      padding: 14px 0;
     }
   }
 </style>
