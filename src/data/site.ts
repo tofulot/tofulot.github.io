@@ -4,10 +4,10 @@ export const site = {
   fullName: 'Tolui Gantumur',
   title: 'Tolui Gantumur: software, AI tools and games',
   description:
-    'Tolui Gantumur builds software end to end: a macOS AI coding app with a Rust agent, Roblox games past 3M visits, and hackathon projects. Seattle area.',
+    'Tolui Gantumur builds software end to end: a macOS coding workspace with a local Rust agent, Roblox games with 3M+ visits, and hackathon projects. Seattle area.',
   place: 'Seattle area',
   // Shown next to the pulsing dot in the header. Keep it short.
-  now: 'building Substrate, a macOS coding agent',
+  now: 'building Substrate, a macOS coding workspace',
   // Leave email empty to hide it. Set it to show a mailto link on the site.
   email: 'tofulot@gmail.com',
   links: [
@@ -20,13 +20,13 @@ export const site = {
 
 export const about = {
   lede:
-    "I'm Tolui, a high school senior in the Seattle area studying computer science through Running Start at Bellevue College. I've been shipping software since 2019.",
+    "I'm Tolui, a high school senior near Seattle. I study computer science at Bellevue College through Running Start, and I've been shipping software since 2019.",
   body: [
-    'It started with Roblox games, which have now passed 3M visits, and game assets I sold to other developers. At fifteen I ran a paid game-server hosting business, and shut it down when the server bills outran the revenue.',
-    'Lately I build AI developer tools, mostly a macOS coding workspace with a local Rust agent. I like work where computers, math and business meet, and I tend to debug by starting from what the user actually sees.',
+    "It started with Roblox games. They've passed 3M visits, and I sold game assets to other developers along the way. At fifteen I ran a paid game-server hosting business. I shut it down when the server bills outran the revenue.",
+    'Now I build AI developer tools, mostly a macOS coding workspace with a local Rust agent. I like work where computers, math and business meet. When I debug, I start from what the user sees.',
   ],
   notes: [
-    ['making', 'a macOS coding agent'],
+    ['making', 'a macOS coding workspace'],
     ['aiming for', 'software, AI, data and quant work'],
     ['clubs', 'AI Club, Econ Club, DECA'],
     ['off screen', 'tennis, wrestling, track'],
@@ -41,9 +41,9 @@ export const experience: Job[] = [
     what: 'Independent Roblox developer',
     where: 'self-employed',
     notes: [
-      'Gameplay in Luau, UI and 3D assets for arcade, FPS and roleplay games with 3M+ combined visits. Led technical design and codebase conventions.',
-      'Cut mobile memory on a procedural voxel mountain with LOD and platform-specific streaming, for a cost of 1 to 2 FPS. Traced with MicroProfiler and on-device tests.',
-      'Client-predicted movement with server-authoritative rollback, to cut felt latency.',
+      'Wrote Luau gameplay, UI and 3D assets for arcade, FPS and roleplay games with 3M+ combined visits. Led technical design and code conventions.',
+      'Cut mobile memory on a procedural voxel mountain with level of detail and per-platform streaming, at a cost of 1 to 2 FPS. Traced it with MicroProfiler and on-device tests.',
+      'Built client-predicted movement with server-authoritative rollback, so controls feel instant.',
       'Sold game assets to other developers: $10K to $15K in peak years, used in experiences with 10M+ combined visits.',
     ],
   },

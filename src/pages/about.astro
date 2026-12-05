@@ -7,7 +7,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
   <section class="top">
     <h1 class="big rise t">about</h1>
     <div class="g intro">
-      <p class="meta where">{site.place.toLowerCase()}<br />student, builder</p>
+      <p class="meta where">{site.place.toLowerCase()}<br />student, developer</p>
       <div class="copy">
         <p class="display lede-big">{about.lede}</p>
         {about.body.map((p) => <p class="para">{p}</p>)}
@@ -34,7 +34,7 @@ import { about, experience, education, awards, skills, site } from '../data/site
             resume (pdf)
           </a>
         ) : (
-          <p class="muted end res">tech work only</p>
+          <p class="muted end res">resume on request</p>
         )
       }
     </div>

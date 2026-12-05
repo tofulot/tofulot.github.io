@@ -15,7 +15,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
       <p class="muted lbl">recent thoughts, build notes and things I got wrong</p>
       <a class="meta end" href="/rss.xml">rss</a>
     </div>
-    {posts.length ? <PostList posts={posts} /> : <p class="empty muted">nothing here yet. soon.</p>}
+    {posts.length ? <PostList posts={posts} /> : <p class="empty muted">nothing here yet. first post soon.</p>}
     {
       tags.length > 0 && (
         <nav class="g tags" aria-label="tags">

@@ -19,8 +19,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     <div class="g sub">
       <p class="meta where">{site.place.toLowerCase()}<br />portfolio, {new Date().getFullYear()}</p>
       <p class="lede intro">
-        I build software end to end: <span class="hl ink">AI developer tools, games, and once a small business</span>.
-        Studying computer science through Running Start at Bellevue College.
+        I build software end to end: <span class="hl ink">AI developer tools, games, and a small business I ran at fifteen</span>.
       </p>
     </div>
   </section>
@@ -40,7 +39,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
     <div class="g head">
       <h2 id="work-h" class="title h">work</h2>
       <p class="muted lbl">selected, {first}–{String(new Date().getFullYear()).slice(2)}</p>
-      <a class="meta end cnt" href="/work/">all {allProjects.length} →</a>
+      <a class="meta end cnt" href="/work/">all {allProjects.length} projects →</a>
     </div>
     <WorkList projects={projects} />
   </section>
@@ -71,7 +70,7 @@ const first = Math.min(...allProjects.map((p) => Number(p.data.when.match(/\d{4}
         </div>
       ))
     }
-    <a class="more ul" href="/about/">more about me, experience and skills</a>
+    <a class="more ul" href="/about/">experience, education and tools →</a>
   </section>
 </Base>
 
